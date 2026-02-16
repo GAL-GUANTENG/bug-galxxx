@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>BUG BAY GAL</title>
+    <style>
+        body {
+            background: url('https://wallpaperaccess.com/full/1555220.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px #ff6ec4;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff6ec4;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px #ff6ec4; }
+            50% { text-shadow: 0 0 20px #7873f5; }
+            100% { text-shadow: 0 0 10px #ff6ec4; }
+        }
+
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ff6ec4;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ff6ec4;
+        }
+
+        input[type="text"], select {
+            width: 80%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: white;
+            color: #333;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+
+        .bug-buttons button {
+            margin: 10px;
+            padding: 12px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ff6ec4 0%, #7873f5 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .bug-buttons button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 110, 196, 0.5);
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #ddd;
+        }
+
+        .status {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #ff6ec4;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BUG BAY GAL</h1>
+        
+        <!-- Tabel Input Nomor -->
+        <table>
+            <tr>
+                <th colspan="2">INPUT NOMOR TARGET</th>
+            </tr>
+            <tr>
+                <td><label for="nomor">Nomor WhatsApp:</label></td>
+                <td><input type="text" id="nomor" placeholder="6281234567890"></td>
+            </tr>
+        </table>
+
+        <!-- Tabel Menu Bug -->
+        <table>
+            <tr>
+                <th colspan="2">MENU BUG WA</th>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <select id="bugType">
+                        <option value="">Pilih Bug</option>
+                        <option value="DELAY HARD">DELAY HARD</option>
+                        <option value="FORCLOSE">FORCLOSE</option>
+                        <option value="BLNK X DELAY">BLNK X DELAY</option>
+                        <option value="FORCLOSE IOS">FORCLOSE IOS</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Tabel Kirim Bug -->
+        <table>
+            <tr>
+                <th colspan="2">KIRIM BUG</th>
+            </tr>
+            <tr>
+                <td><input type="text" id="pesan" placeholder="Pesan tambahan (opsional)"></td>
+                <td>
+                    <button onclick="kirimBug()">KIRIM BUG</button>
+                </td>
+            </tr>
+        </table>
+
+        <div class="status" id="statusMessage"></div>
+
+        <div class="footer">
+            ⚠️ Gunakan dengan bijak sesuai ketentuan hukum dan etika
+        </div>
+    </div>
+
+    <script>
+        function kirimBug() {
+            const nomor = document.getElementById('nomor').value.trim();
+            const bugType = document.getElementById('bugType').value;
+            const pesan = document.getElementById('pesan').value.trim();
+            const status = document.getElementById('statusMessage');
+
+            if (!nomor) {
+                status.textContent = "⚠️ Masukkan nomor WhatsApp terlebih dahulu!";
+                status.style.color = "#ff4444";
+                return;
+            }
+
+            if (!bugType) {
+                status.textContent = "⚠️ Pilih jenis bug terlebih dahulu!";
+                status.style.color = "#ff4444";
+                return;
+            }
+
+            // Simulasi pengiriman bug
+            status.textContent = `✅ Bug "${bugType}" terkirim ke ${nomor}${pesan ? ` dengan pesan: ${pesan}` : ""}`;
+            status.style.color = "#ff6ec4";
+
+            // Reset input pesan
+            document.getElementById('pesan').value = "";
+        }
+    </script>
+</body>
+</html>
